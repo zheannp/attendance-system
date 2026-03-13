@@ -1,0 +1,402 @@
+/* ==============================
+   General Reset & Body
+============================== */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#00215a;
+  color:white;
+  padding:12px 20px;
+}
+
+#name {
+  text-align: center;
+  margin: auto;
+}
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f4f9;
+  color: #333;
+}
+
+/* ==============================
+   Container Layout
+============================== */
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==============================
+   Sidebar
+============================== */
+.sidebar {
+  width: 220px;
+  background-color: #2a5298;
+  color: #fff;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #f5f5f5;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background-color: #1c253b;
+}
+
+/* ==============================
+   Main Content
+============================== */
+.main {
+  flex: 1;
+  padding: 30px;
+  overflow-x: auto;
+}
+
+/* ==============================
+   Sections
+============================== */
+.section {
+  display: none;
+  
+}
+
+.section.active {
+  display: block;
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  color: #2e3b55;
+}
+
+/* ==============================
+   Lists
+============================== */
+#eventsList {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+#eventsList li {
+  padding: 10px 15px;
+  background-color: #fff;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#eventsList li:hover {
+  background-color: #e0e4eb;
+}
+
+/* ==============================
+   Tables
+============================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background-color: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+table th,
+table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+table th {
+  background-color: #2e3b55;
+  color: #fff;
+}
+
+table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==============================
+   Forms & Inputs
+============================== */
+input[type="text"],
+input[type="date"],
+input[type="file"],
+select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+  background-color: #2e3b55;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #1c253b;
+}
+
+/* ==============================
+   Upload Attendance Section
+============================== */
+#uploadAttendance {
+  display: none;  /* Hidden until an event is selected */
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+}
+
+#uploadAttendance h3 {
+  margin-bottom: 10px;
+}
+
+#uploadAttendance input[type="file"] {
+  margin-bottom: 10px;
+}
+
+#uploadStatus {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* ==============================
+   Search Section
+============================== */
+#searchStudent input[type="text"] {
+  width: calc(100% - 120px);
+  display: inline-block;
+}
+
+#searchStudent button {
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .sidebar ul li {
+    margin-bottom: 0;
+  }
+
+  .main {
+    padding: 20px;
+  }
+}
+
+/* Logo in Sidebar */
+.logo-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 80px;       /* adjust size if needed */
+  height: auto;
+  margin-bottom: 10px;
+}
+
+/* Scroll only the attendance table */
+.table-container {
+  max-height: 400px;   /* adjust height if needed */
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+
+#logout {
+ 
+  font-style: italic;
+  margin-top: 140%;
+  margin: auto
+}
+
+#logout:hover{
+  text-decoration: solid;
+} 
+
+/* ==============================
+   Mobile Responsive (Phones)
+============================== */
+
+@media (max-width: 768px) {
+
+  body{
+    font-size:14px;
+  }
+
+  /* Layout */
+  .container{
+    flex-direction:column;
+  }
+
+  /* Topbar */
+  .topbar{
+    flex-direction:column;
+    text-align:center;
+    padding:10px;
+  }
+
+  #name{
+    font-size:16px;
+  }
+
+  /* Sidebar becomes top navigation */
+  .sidebar{
+    width:100%;
+    padding:10px;
+  }
+
+  .sidebar ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+  }
+
+  .sidebar ul li{
+    padding:8px 10px;
+    font-size:13px;
+    margin:0;
+  }
+
+  .sidebar h2{
+    display:none; /* hide big title on phone */
+  }
+
+  /* Logo */
+  .logo{
+    width:60px;
+  }
+
+  /* Main content */
+  .main{
+    padding:15px;
+  }
+
+  .section{
+    padding:15px;
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="date"],
+  input[type="file"],
+  select{
+    width:100%;
+    font-size:14px;
+    padding:10px;
+  }
+
+  /* Buttons */
+  button{
+    width:100%;
+    padding:10px;
+    font-size:14px;
+  }
+
+  /* Search layout */
+  #searchStudent input[type="text"]{
+    width:100%;
+    margin-bottom:8px;
+  }
+
+  #searchStudent button{
+    width:100%;
+  }
+
+  /* Tables scroll horizontally */
+  table{
+    font-size:13px;
+  }
+
+  .table-container{
+    max-height:300px;
+    overflow:auto;
+  }
+
+  /* Event list */
+  #eventsList li{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:5px;
+  }
+
+  /* Logout */
+  #logout{
+    margin-top:20px;
+    text-align:center;
+  }
+
+}

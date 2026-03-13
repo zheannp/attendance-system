@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seam Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+
+
+        
+ 
+        <script>
+
+        if(localStorage.getItem("loggedIn") !== "true"){
+          window.location.href = "login.html";
+          }
+
+        </script>
+</head>
+<body>
+
+          <div class="topbar">
+              <h3 id="name">SEAMS Attendance System</h3>
+              
+          </div>
+
+  <div class="container">
+
+    <!-- Left Navigation Panel -->
+    <nav class="sidebar">
+  <div class="logo-container">
+    <img src="images/logos.png" alt="School Logo" class="logo">
+    <h2>SEAMS MIT</h2>
+  </div>
+
+      <ul>
+        <li onclick="showSection('events')">Events</li>
+        <li onclick="showSection('addEvent')">Add Event</li>
+        <li onclick="showSection('viewAttendance')">View Attendance</li>
+        <li onclick="showSection('searchStudent')">Search Student</li>
+      </ul>
+
+      <button id="logout" onclick="logout()">Logout</button>
+
+          <script>
+                function logout(){
+                localStorage.removeItem("loggedIn");
+                 window.location.href = "login.html";
+                  }
+          </script>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main">
+
+<!-- Events Section -->
+<div id="events" class="section active">
+  <h2>All Events</h2>
+  <ul id="eventsList"></ul>
+
+  <!-- Upload CSV for Selected Event -->
+<div id="uploadAttendance">
+  <p><strong>Selected Event:</strong> <span id="selectedEventName"></span></p>
+
+  <h3>Upload Attendance CSV</h3>
+  <input type="file" id="attendanceFile" accept=".csv">
+  <button id="uploadBtn">Upload CSV</button>
+  <div id="uploadStatus"></div>
+</div>
+
+
+</div>
+
+
+
+      <!-- Add Event Section -->
+      <div id="addEvent" class="section">
+        <h2>Add Event</h2>
+        <form id="addEventForm">
+          <label>Event Name:</label>
+          <input type="text" id="eventName" required>
+          <label>Event Date:</label>
+          <input type="date" id="eventDate" required>
+          <button type="submit">Add Event</button>
+        </form>
+      </div>
+
+      <!-- View Attendance Section -->
+<div id="viewAttendance" class="section">
+  <h2>View Attendance</h2>
+
+<label>Select Event:</label>
+<select id="selectEvent"></select>
+
+<p id="attendanceCount" style="margin-top:10px; font-weight:bold;">
+  Total Present: 0
+</p>
+
+
+  <!-- Scrollable Table Container -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID Number</th>
+          <th>Full Name</th>
+          <th>Course & Year</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceTable"></tbody>
+    </table>
+  </div>
+</div>
+
+    
+      <!-- Search Student Section -->
+<div id="searchStudent" class="section">
+  <h2>Search Student</h2>
+  <input type="text" id="searchInput" placeholder="Enter ID Number or Full Name">
+  <button onclick="searchStudent()">Search</button>
+
+  <!-- Student Details -->
+  <div id="studentDetails" style="margin-top:15px;"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Event Name</th>
+        <th>Event Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="studentResults"></tbody>
+  </table>
+</div>
+
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

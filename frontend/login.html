@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+
+ <div class="header-attendance">
+    <h1 id="titlehead">Attendance System</h1>
+ </div>
+
+<div class="login-container">
+
+   <img src="images/zee.png" class="login-logo">
+
+
+
+  <input type="text" id="username" placeholder="Username">
+  
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <p id="status"></p>
+
+</div>
+
+<script>
+
+async function login() {
+
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch("http://localhost:3000/api/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      username,
+      password
+    })
+  });
+
+  const data = await res.json();
+
+ if(data.success){
+
+       localStorage.setItem("loggedIn", "true");
+     localStorage.setItem("role", data.role);
+
+      window.location.href = "index.html";
+
+  }else{
+
+    document.getElementById("status").innerText = "Invalid login";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
